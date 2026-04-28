@@ -1,0 +1,71 @@
+<ng-container *ngIf="vm$ | async as vm; else loading">
+  <section class="dashboard__stats">
+    <app-stats-card
+      label="Total employees"
+      [value]="vm.total"
+      icon="badge"
+      tone="primary"
+      (drilldown)="goToEmployees()"
+    ></app-stats-card>
+    <app-stats-card
+      label="Active"
+      [value]="vm.active"
+      icon="check_circle"
+      tone="primary"
+      (drilldown)="goToEmployees()"
+    ></app-stats-card>
+    <app-stats-card
+      label="On leave"
+      [value]="vm.onLeave"
+      icon="event_busy"
+      tone="warn"
+      (drilldown)="goToEmployees()"
+    ></app-stats-card>
+  </section>
+
+  <section class="dashboard__split">
+    <mat-card class="dashboard__panel">
+      <h3>Recent joiners</h3>
+      <div *ngIf="vm.recent.length > 0; else emptyRecent" class="recent-list">
+        <div *ngFor="let employee of vm.recent" class="recent-row">
+          <div>
+            <div class="recent-row__name">
+              {{ employee.firstName }} {{ employee.lastName }}
+            </div>
+            <div class="recent-row__title">{{ employee.title }}</div>
+          </div>
+          <div class="recent-row__meta">
+            <span [ngSwitch]="employee.status" class="status-pill">
+              <span *ngSwitchCase="'active'">Active</span>
+              <span *ngSwitchCase="'on-leave'">On leave</span>
+              <span *ngSwitchCase="'terminated'">Terminated</span>
+            </span>
+            <small>{{ employee.joinedOn }}</small>
+          </div>
+        </div>
+      </div>
+      <ng-template #emptyRecent>
+        <div class="empty-state">No employees yet — add one to get started.</div>
+      </ng-template>
+    </mat-card>
+
+    <mat-card class="dashboard__panel">
+      <h3>Headcount by department</h3>
+      <div *ngIf="vm.byDepartment.length > 0; else emptyDept" class="dept-list">
+        <div *ngFor="let row of vm.byDepartment" class="dept-row">
+          <span class="dept-row__name">{{ row.department }}</span>
+          <span class="dept-row__count">{{ row.count }}</span>
+        </div>
+      </div>
+      <ng-template #emptyDept>
+        <div class="empty-state">No data.</div>
+      </ng-template>
+    </mat-card>
+  </section>
+</ng-container>
+
+<ng-template #loading>
+  <div class="loading">
+    <mat-spinner diameter="36"></mat-spinner>
+  </div>
+</ng-template>

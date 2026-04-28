@@ -1,0 +1,70 @@
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 16px;
+  gap: 16px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.muted {
+  margin: 4px 0 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.list-card {
+  padding: 16px;
+}
+
+.search-field {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.employee-table {
+  width: 100%;
+}
+
+.employee-row {
+  cursor: pointer;
+}
+
+.employee-row:hover {
+  background: rgba(63, 81, 181, 0.04);
+}
+
+.actions-col {
+  width: 96px;
+  text-align: right;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.status-pill > span {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.status-pill--active {
+  background: rgba(76, 175, 80, 0.12);
+  color: #2e7d32;
+}
+
+.status-pill--leave {
+  background: rgba(255, 152, 0, 0.16);
+  color: #ef6c00;
+}
+
+.status-pill--terminated {
+  background: rgba(244, 67, 54, 0.12);
+  color: #c62828;
+}

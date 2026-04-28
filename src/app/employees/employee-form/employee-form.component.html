@@ -1,0 +1,101 @@
+<div class="form-header">
+  <button mat-icon-button (click)="cancel()" matTooltip="Back">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <h2>{{ isEdit ? "Edit employee" : "New employee" }}</h2>
+</div>
+
+<mat-card class="form-card">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="employee-form">
+    <div class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>First name</mat-label>
+        <input matInput formControlName="firstName" />
+        <mat-error *ngIf="form.get('firstName')?.hasError('required')">
+          First name is required
+        </mat-error>
+        <mat-error *ngIf="form.get('firstName')?.hasError('minlength')">
+          Use at least 2 characters
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Last name</mat-label>
+        <input matInput formControlName="lastName" />
+        <mat-error *ngIf="form.get('lastName')?.hasError('required')">
+          Last name is required
+        </mat-error>
+        <mat-error *ngIf="form.get('lastName')?.hasError('minlength')">
+          Use at least 2 characters
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-row">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" />
+        <mat-error *ngIf="form.get('email')?.hasError('required')">
+          Email is required
+        </mat-error>
+        <mat-error *ngIf="form.get('email')?.hasError('email')">
+          Enter a valid email address
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Department</mat-label>
+        <mat-select formControlName="department">
+          <mat-option *ngFor="let dept of departments" [value]="dept">
+            {{ dept }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" />
+        <mat-error *ngIf="form.get('title')?.hasError('required')">
+          Title is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option *ngFor="let status of statuses" [value]="status">
+            {{ status }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Joined on</mat-label>
+        <input matInput type="date" formControlName="joinedOn" />
+        <mat-error *ngIf="form.get('joinedOn')?.hasError('required')">
+          Joined date is required
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button
+        mat-button
+        type="button"
+        [disabled]="saving"
+        (click)="cancel()"
+      >
+        Cancel
+      </button>
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="saving"
+      >
+        <ng-container *ngIf="!saving">
+          {{ isEdit ? "Save changes" : "Create employee" }}
+        </ng-container>
+        <ng-container *ngIf="saving">Saving...</ng-container>
+      </button>
+    </div>
+  </form>
+</mat-card>
