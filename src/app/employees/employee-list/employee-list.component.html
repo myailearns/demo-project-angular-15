@@ -35,7 +35,14 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let row of filteredEmployees" class="employee-row" (click)="goToDetail(row.id)">
+        <tr
+          *ngFor="let row of filteredEmployees"
+          class="employee-row"
+          tabindex="0"
+          (click)="goToDetail(row.id)"
+          (keydown.enter)="goToDetail(row.id)"
+          (keydown.space)="goToDetail(row.id)"
+        >
           <td>{{ row.firstName }} {{ row.lastName }}</td>
           <td>{{ row.email }}</td>
           <td>{{ row.department }}</td>
