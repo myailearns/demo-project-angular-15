@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, inject } from "@angular/core";
 import { Router } from "@angular/router";
 import { combineLatest, Observable } from "rxjs";
 import { map } from "rxjs/operators";
@@ -32,13 +32,10 @@ interface DashboardViewModel {
     imports: [StatsCardComponent, AsyncPipe]
 })
 export class DashboardComponent implements OnInit {
-  vm$!: Observable<DashboardViewModel>;
+  private readonly employees = inject(EmployeeService);
+  private readonly router = inject(Router);
 
-  // Constructor DI on purpose — `apply-inject-schematic` rewrites this.
-  constructor(
-    private readonly employees: EmployeeService,
-    private readonly router: Router
-  ) {}
+  vm$!: Observable<DashboardViewModel>;
 
   ngOnInit(): void {
     this.vm$ = combineLatest([

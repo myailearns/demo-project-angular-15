@@ -1,5 +1,5 @@
 import { HttpClient } from "@angular/common/http";
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { BehaviorSubject, Observable, of } from "rxjs";
 import { delay, map } from "rxjs/operators";
 
@@ -11,15 +11,13 @@ import {
 
 @Injectable({ providedIn: "root" })
 export class EmployeeService {
+  private readonly http = inject(HttpClient);
+
   private readonly _employees$ = new BehaviorSubject<Employee[]>([
     ...SEED_EMPLOYEES
   ]);
 
   readonly employees$: Observable<Employee[]> = this._employees$.asObservable();
-
-  // Constructor DI is intentional — `apply-inject-schematic` (opt-in) will
-  // rewrite this to `inject(HttpClient)` when migrating to Angular 14+.
-  constructor(private readonly http: HttpClient) {}
 
   list(): Observable<Employee[]> {
     return this.employees$;

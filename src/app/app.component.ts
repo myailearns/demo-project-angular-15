@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 
 import { NotificationService } from "./core/services/notification.service";
 import { AsyncPipe } from "@angular/common";
@@ -12,12 +12,11 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
     imports: [RouterLink, RouterLinkActive, RouterOutlet, AsyncPipe]
 })
 export class AppComponent {
+  private readonly notify = inject(NotificationService);
+
   readonly title = "Employee Directory";
 
   readonly notification$ = this.notify.message$;
-
-  // Constructor DI on purpose — `apply-inject-schematic` rewrites this.
-  constructor(private readonly notify: NotificationService) {}
 
   dismissNotification(): void {
     this.notify.clear();

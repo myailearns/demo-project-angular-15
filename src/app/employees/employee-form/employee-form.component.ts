@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, inject } from "@angular/core";
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { firstValueFrom } from "rxjs";
@@ -20,6 +20,12 @@ import {
     imports: [FormsModule, ReactiveFormsModule]
 })
 export class EmployeeFormComponent implements OnInit {
+  private readonly fb = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly employees = inject(EmployeeService);
+  private readonly notify = inject(NotificationService);
+
   readonly departments: EmployeeDepartment[] = [
     "Engineering",
     "Product",
@@ -33,15 +39,6 @@ export class EmployeeFormComponent implements OnInit {
   form!: FormGroup;
   saving = false;
   editingId: string | null = null;
-
-  // Constructor DI on purpose — `apply-inject-schematic` rewrites this.
-  constructor(
-    private readonly fb: FormBuilder,
-    private readonly route: ActivatedRoute,
-    private readonly router: Router,
-    private readonly employees: EmployeeService,
-    private readonly notify: NotificationService
-  ) {}
 
   async ngOnInit(): Promise<void> {
     this.form = this.fb.group({

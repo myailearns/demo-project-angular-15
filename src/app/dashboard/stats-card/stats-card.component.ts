@@ -1,8 +1,8 @@
 import {
   Component,
   EventEmitter,
-  Input,
-  Output
+  Output,
+  input
 } from "@angular/core";
 import { SlicePipe } from "@angular/common";
 
@@ -18,10 +18,10 @@ export type StatsCardTone = "default" | "primary" | "warn" | "accent";
 export class StatsCardComponent {
   // @Input() decorators are intentional — `apply-signal-input-schematic`
   // (Angular 18+) rewrites these to signal inputs.
-  @Input() label = "";
-  @Input() value: number | string = 0;
-  @Input() icon = "insights";
-  @Input() tone: StatsCardTone = "default";
+  readonly label = input("");
+  readonly value = input<number | string>(0);
+  readonly icon = input("insights");
+  readonly tone = input<StatsCardTone>("default");
 
   @Output() drilldown = new EventEmitter<void>();
 

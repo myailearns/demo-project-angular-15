@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, inject } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { Observable, of } from "rxjs";
 import { switchMap } from "rxjs/operators";
@@ -15,14 +15,11 @@ import { AsyncPipe } from "@angular/common";
     imports: [AsyncPipe]
 })
 export class EmployeeDetailComponent implements OnInit {
-  employee$!: Observable<Employee | undefined>;
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly employees = inject(EmployeeService);
 
-  // Constructor DI on purpose — `apply-inject-schematic` rewrites this.
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly router: Router,
-    private readonly employees: EmployeeService
-  ) {}
+  employee$!: Observable<Employee | undefined>;
 
   ngOnInit(): void {
     this.employee$ = this.route.paramMap.pipe(
