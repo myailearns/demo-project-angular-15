@@ -120,18 +120,18 @@
 }
 
 .status-pill--active {
-  background: rgba(76, 175, 80, 0.12);
-  color: #2e7d32;
+  background: #2f6f3e;
+  color: #fff;
 }
 
 .status-pill--leave {
-  background: rgba(255, 152, 0, 0.16);
-  color: #ef6c00;
+  background: #8a5a00;
+  color: #fff;
 }
 
 .status-pill--terminated {
-  background: rgba(244, 67, 54, 0.12);
-  color: #c62828;
+  background: #8f2a23;
+  color: #fff;
 }
 
 @keyframes spin {
