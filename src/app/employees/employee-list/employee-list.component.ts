@@ -7,10 +7,13 @@ import { EmployeeService } from "../../core/services/employee.service";
 import { NotificationService } from "../../core/services/notification.service";
 import { Employee } from "../../shared/models/employee.model";
 
+
 @Component({
-  selector: "app-employee-list",
-  templateUrl: "./employee-list.component.html",
-  styleUrls: ["./employee-list.component.scss"]
+    selector: "app-employee-list",
+    templateUrl: "./employee-list.component.html",
+    styleUrls: ["./employee-list.component.scss"],
+    standalone: true,
+    imports: []
 })
 export class EmployeeListComponent
   implements OnInit, OnDestroy

@@ -8,6 +8,8 @@ import {
   Employee,
   EmployeeDepartment
 } from "../shared/models/employee.model";
+import { StatsCardComponent } from "./stats-card/stats-card.component";
+import { AsyncPipe } from "@angular/common";
 
 interface DepartmentBreakdown {
   department: EmployeeDepartment;
@@ -23,9 +25,11 @@ interface DashboardViewModel {
 }
 
 @Component({
-  selector: "app-dashboard",
-  templateUrl: "./dashboard.component.html",
-  styleUrls: ["./dashboard.component.scss"]
+    selector: "app-dashboard",
+    templateUrl: "./dashboard.component.html",
+    styleUrls: ["./dashboard.component.scss"],
+    standalone: true,
+    imports: [StatsCardComponent, AsyncPipe]
 })
 export class DashboardComponent implements OnInit {
   vm$!: Observable<DashboardViewModel>;

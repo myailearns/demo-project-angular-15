@@ -3,7 +3,7 @@
   <h2>Employee details</h2>
 </div>
 
-<ng-container *ngIf="employee$ | async as employee; else missing">
+@if (employee$ | async; as employee) {
   <section class="detail-card">
     <div class="detail-row">
       <span class="detail-label">Name</span>
@@ -25,27 +25,33 @@
     </div>
     <div class="detail-row">
       <span class="detail-label">Status</span>
-      <span class="detail-value" [ngSwitch]="employee.status">
-        <span *ngSwitchCase="'active'" class="pill pill--active">Active</span>
-        <span *ngSwitchCase="'on-leave'" class="pill pill--leave">On leave</span>
-        <span *ngSwitchCase="'terminated'" class="pill pill--terminated">
-          Terminated
-        </span>
+      <span class="detail-value">
+        @switch (employee.status) {
+          @case ('active') {
+            <span class="pill pill--active">Active</span>
+          }
+          @case ('on-leave') {
+            <span class="pill pill--leave">On leave</span>
+          }
+          @case ('terminated') {
+            <span class="pill pill--terminated">
+              Terminated
+            </span>
+          }
+        }
       </span>
     </div>
     <div class="detail-row">
       <span class="detail-label">Joined on</span>
       <span class="detail-value">{{ employee.joinedOn }}</span>
     </div>
-
     <div class="detail-actions">
       <button type="button" class="btn btn--primary" (click)="edit(employee.id)">Edit</button>
     </div>
   </section>
-</ng-container>
-
-<ng-template #missing>
+} @else {
   <section class="detail-card">
     <div class="empty-state">Employee not found.</div>
   </section>
-</ng-template>
+}
+

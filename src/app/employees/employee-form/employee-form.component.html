@@ -9,64 +9,84 @@
       <div class="field-group">
         <label for="firstName">First name</label>
         <input id="firstName" type="text" formControlName="firstName" />
-        <small class="field-error" *ngIf="form.get('firstName')?.hasError('required')">
-          First name is required
-        </small>
-        <small class="field-error" *ngIf="form.get('firstName')?.hasError('minlength')">
-          Use at least 2 characters
-        </small>
+        @if (form.get('firstName')?.hasError('required')) {
+          <small class="field-error">
+            First name is required
+          </small>
+        }
+        @if (form.get('firstName')?.hasError('minlength')) {
+          <small class="field-error">
+            Use at least 2 characters
+          </small>
+        }
       </div>
 
       <div class="field-group">
         <label for="lastName">Last name</label>
         <input id="lastName" type="text" formControlName="lastName" />
-        <small class="field-error" *ngIf="form.get('lastName')?.hasError('required')">
-          Last name is required
-        </small>
-        <small class="field-error" *ngIf="form.get('lastName')?.hasError('minlength')">
-          Use at least 2 characters
-        </small>
+        @if (form.get('lastName')?.hasError('required')) {
+          <small class="field-error">
+            Last name is required
+          </small>
+        }
+        @if (form.get('lastName')?.hasError('minlength')) {
+          <small class="field-error">
+            Use at least 2 characters
+          </small>
+        }
       </div>
 
       <div class="field-group full-row">
         <label for="email">Email</label>
         <input id="email" type="email" formControlName="email" />
-        <small class="field-error" *ngIf="form.get('email')?.hasError('required')">
-          Email is required
-        </small>
-        <small class="field-error" *ngIf="form.get('email')?.hasError('email')">
-          Enter a valid email address
-        </small>
+        @if (form.get('email')?.hasError('required')) {
+          <small class="field-error">
+            Email is required
+          </small>
+        }
+        @if (form.get('email')?.hasError('email')) {
+          <small class="field-error">
+            Enter a valid email address
+          </small>
+        }
       </div>
 
       <div class="field-group">
         <label for="department">Department</label>
         <select id="department" formControlName="department">
-          <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+          @for (dept of departments; track dept) {
+            <option [value]="dept">{{ dept }}</option>
+          }
         </select>
       </div>
 
       <div class="field-group">
         <label for="title">Title</label>
         <input id="title" type="text" formControlName="title" />
-        <small class="field-error" *ngIf="form.get('title')?.hasError('required')">
-          Title is required
-        </small>
+        @if (form.get('title')?.hasError('required')) {
+          <small class="field-error">
+            Title is required
+          </small>
+        }
       </div>
 
       <div class="field-group">
         <label for="status">Status</label>
         <select id="status" formControlName="status">
-          <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+          @for (status of statuses; track status) {
+            <option [value]="status">{{ status }}</option>
+          }
         </select>
       </div>
 
       <div class="field-group">
         <label for="joinedOn">Joined on</label>
         <input id="joinedOn" type="date" formControlName="joinedOn" />
-        <small class="field-error" *ngIf="form.get('joinedOn')?.hasError('required')">
-          Joined date is required
-        </small>
+        @if (form.get('joinedOn')?.hasError('required')) {
+          <small class="field-error">
+            Joined date is required
+          </small>
+        }
       </div>
     </div>
 
@@ -75,10 +95,12 @@
         Cancel
       </button>
       <button class="btn btn--primary" type="submit" [disabled]="saving">
-        <ng-container *ngIf="!saving">
+        @if (!saving) {
           {{ isEdit ? "Save changes" : "Create employee" }}
-        </ng-container>
-        <ng-container *ngIf="saving">Saving...</ng-container>
+        }
+        @if (saving) {
+          Saving...
+        }
       </button>
     </div>
   </form>

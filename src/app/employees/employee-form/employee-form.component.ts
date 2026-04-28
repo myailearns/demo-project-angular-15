@@ -1,9 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import {
-  FormBuilder,
-  FormGroup,
-  Validators
-} from "@angular/forms";
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { firstValueFrom } from "rxjs";
 
@@ -15,10 +11,13 @@ import {
   EmployeeStatus
 } from "../../shared/models/employee.model";
 
+
 @Component({
-  selector: "app-employee-form",
-  templateUrl: "./employee-form.component.html",
-  styleUrls: ["./employee-form.component.scss"]
+    selector: "app-employee-form",
+    templateUrl: "./employee-form.component.html",
+    styleUrls: ["./employee-form.component.scss"],
+    standalone: true,
+    imports: [FormsModule, ReactiveFormsModule]
 })
 export class EmployeeFormComponent implements OnInit {
   readonly departments: EmployeeDepartment[] = [

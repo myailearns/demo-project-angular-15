@@ -14,59 +14,72 @@
       type="text"
       (keyup)="applyFilter($event)"
       placeholder="Name, email, department..."
-    />
-  </div>
+      />
+    </div>
 
-  <div *ngIf="loading" class="loading">
-    <div class="spinner" aria-label="Loading"></div>
-  </div>
+    @if (loading) {
+      <div class="loading">
+        <div class="spinner" aria-label="Loading"></div>
+      </div>
+    }
 
-  <div *ngIf="!loading">
-    <table class="employee-table" *ngIf="filteredEmployees.length > 0; else emptyState">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Department</th>
-          <th>Title</th>
-          <th>Status</th>
-          <th>Joined</th>
-          <th class="actions-col">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr
-          *ngFor="let row of filteredEmployees"
-          class="employee-row"
-          tabindex="0"
-          (click)="goToDetail(row.id)"
-          (keydown.enter)="goToDetail(row.id)"
-          (keydown.space)="goToDetail(row.id)"
-        >
-          <td>{{ row.firstName }} {{ row.lastName }}</td>
-          <td>{{ row.email }}</td>
-          <td>{{ row.department }}</td>
-          <td>{{ row.title }}</td>
-          <td>
-            <span [ngSwitch]="row.status" class="status-pill">
-              <span *ngSwitchCase="'active'" class="status-pill--active">Active</span>
-              <span *ngSwitchCase="'on-leave'" class="status-pill--leave">On leave</span>
-              <span *ngSwitchCase="'terminated'" class="status-pill--terminated">Terminated</span>
-            </span>
-          </td>
-          <td>{{ row.joinedOn }}</td>
-          <td class="actions-col">
-            <div class="row-actions">
-              <button type="button" class="btn btn--ghost" (click)="goToEdit(row.id, $event)">Edit</button>
-              <button type="button" class="btn btn--danger" (click)="confirmDelete(row, $event)">Delete</button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <ng-template #emptyState>
-      <div class="empty-state">No employees match your search.</div>
-    </ng-template>
-  </div>
-</section>
+    @if (!loading) {
+      <div>
+        @if (filteredEmployees.length > 0) {
+          <table class="employee-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of filteredEmployees; track row) {
+                <tr
+                  class="employee-row"
+                  tabindex="0"
+                  (click)="goToDetail(row.id)"
+                  (keydown.enter)="goToDetail(row.id)"
+                  (keydown.space)="goToDetail(row.id)"
+                  >
+                  <td>{{ row.firstName }} {{ row.lastName }}</td>
+                  <td>{{ row.email }}</td>
+                  <td>{{ row.department }}</td>
+                  <td>{{ row.title }}</td>
+                  <td>
+                    <span class="status-pill">
+                      @switch (row.status) {
+                        @case ('active') {
+                          <span class="status-pill--active">Active</span>
+                        }
+                        @case ('on-leave') {
+                          <span class="status-pill--leave">On leave</span>
+                        }
+                        @case ('terminated') {
+                          <span class="status-pill--terminated">Terminated</span>
+                        }
+                      }
+                    </span>
+                  </td>
+                  <td>{{ row.joinedOn }}</td>
+                  <td class="actions-col">
+                    <div class="row-actions">
+                      <button type="button" class="btn btn--ghost" (click)="goToEdit(row.id, $event)">Edit</button>
+                      <button type="button" class="btn btn--danger" (click)="confirmDelete(row, $event)">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <div class="empty-state">No employees match your search.</div>
+        }
+      </div>
+    }
+  </section>

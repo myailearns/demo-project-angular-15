@@ -1,4 +1,4 @@
-<ng-container *ngIf="vm$ | async as vm; else loading">
+@if (vm$ | async; as vm) {
   <section class="dashboard__stats">
     <app-stats-card
       label="Total employees"
@@ -22,47 +22,63 @@
       (drilldown)="goToEmployees()"
     ></app-stats-card>
   </section>
-
   <section class="dashboard__split">
     <section class="dashboard__panel">
       <h3>Recent joiners</h3>
-      <div *ngIf="vm.recent.length > 0; else emptyRecent" class="recent-list">
-        <div *ngFor="let employee of vm.recent" class="recent-row">
-          <div>
-            <div class="recent-row__name">
-              {{ employee.firstName }} {{ employee.lastName }}
+      @if (vm.recent.length > 0) {
+        <div class="recent-list">
+          @for (employee of vm.recent; track employee) {
+            <div class="recent-row">
+              <div>
+                <div class="recent-row__name">
+                  {{ employee.firstName }} {{ employee.lastName }}
+                </div>
+                <div class="recent-row__title">{{ employee.title }}</div>
+              </div>
+              <div class="recent-row__meta">
+                <span class="status-pill">
+                  @switch (employee.status) {
+                    @case ('active') {
+                      <span>Active</span>
+                    }
+                    @case ('on-leave') {
+                      <span>On leave</span>
+                    }
+                    @case ('terminated') {
+                      <span>Terminated</span>
+                    }
+                  }
+                </span>
+                <small>{{ employee.joinedOn }}</small>
+              </div>
             </div>
-            <div class="recent-row__title">{{ employee.title }}</div>
-          </div>
-          <div class="recent-row__meta">
-            <span [ngSwitch]="employee.status" class="status-pill">
-              <span *ngSwitchCase="'active'">Active</span>
-              <span *ngSwitchCase="'on-leave'">On leave</span>
-              <span *ngSwitchCase="'terminated'">Terminated</span>
-            </span>
-            <small>{{ employee.joinedOn }}</small>
-          </div>
+          }
         </div>
-      </div>
-      <ng-template #emptyRecent>
+      } @else {
         <div class="empty-state">No employees yet. Add one to get started.</div>
-      </ng-template>
+      }
     </section>
-
     <section class="dashboard__panel">
       <h3>Headcount by department</h3>
-      <div *ngIf="vm.byDepartment.length > 0; else emptyDept" class="dept-list">
-        <div *ngFor="let row of vm.byDepartment" class="dept-row">
-          <span class="dept-row__name">{{ row.department }}</span>
-          <span class="dept-row__count">{{ row.count }}</span>
+      @if (vm.byDepartment.length > 0) {
+        <div class="dept-list">
+          @for (row of vm.byDepartment; track row) {
+            <div class="dept-row">
+              <span class="dept-row__name">{{ row.department }}</span>
+              <span class="dept-row__count">{{ row.count }}</span>
+            </div>
+          }
         </div>
-      </div>
-      <ng-template #emptyDept>
+      } @else {
         <div class="empty-state">No data.</div>
-      </ng-template>
+      }
     </section>
   </section>
-</ng-container>
+} @else {
+  <div class="loading">
+    <div class="spinner" aria-label="Loading"></div>
+  </div>
+}
 
 <ng-template #loading>
   <div class="loading">

@@ -5,11 +5,14 @@ import { switchMap } from "rxjs/operators";
 
 import { EmployeeService } from "../../core/services/employee.service";
 import { Employee } from "../../shared/models/employee.model";
+import { AsyncPipe } from "@angular/common";
 
 @Component({
-  selector: "app-employee-detail",
-  templateUrl: "./employee-detail.component.html",
-  styleUrls: ["./employee-detail.component.scss"]
+    selector: "app-employee-detail",
+    templateUrl: "./employee-detail.component.html",
+    styleUrls: ["./employee-detail.component.scss"],
+    standalone: true,
+    imports: [AsyncPipe]
 })
 export class EmployeeDetailComponent implements OnInit {
   employee$!: Observable<Employee | undefined>;
