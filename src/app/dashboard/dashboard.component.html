@@ -24,7 +24,7 @@
   </section>
 
   <section class="dashboard__split">
-    <mat-card class="dashboard__panel">
+    <section class="dashboard__panel">
       <h3>Recent joiners</h3>
       <div *ngIf="vm.recent.length > 0; else emptyRecent" class="recent-list">
         <div *ngFor="let employee of vm.recent" class="recent-row">
@@ -45,11 +45,11 @@
         </div>
       </div>
       <ng-template #emptyRecent>
-        <div class="empty-state">No employees yet — add one to get started.</div>
+        <div class="empty-state">No employees yet. Add one to get started.</div>
       </ng-template>
-    </mat-card>
+    </section>
 
-    <mat-card class="dashboard__panel">
+    <section class="dashboard__panel">
       <h3>Headcount by department</h3>
       <div *ngIf="vm.byDepartment.length > 0; else emptyDept" class="dept-list">
         <div *ngFor="let row of vm.byDepartment" class="dept-row">
@@ -60,12 +60,12 @@
       <ng-template #emptyDept>
         <div class="empty-state">No data.</div>
       </ng-template>
-    </mat-card>
+    </section>
   </section>
 </ng-container>
 
 <ng-template #loading>
   <div class="loading">
-    <mat-spinner diameter="36"></mat-spinner>
+    <div class="spinner" aria-label="Loading"></div>
   </div>
 </ng-template>

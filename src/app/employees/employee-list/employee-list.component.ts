@@ -1,20 +1,10 @@
-import {
-  AfterViewInit,
-  Component,
-  OnDestroy,
-  OnInit,
-  ViewChild
-} from "@angular/core";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
-import { MatLegacyPaginator as MatPaginator } from "@angular/material/legacy-paginator";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
 
 import { EmployeeService } from "../../core/services/employee.service";
 import { NotificationService } from "../../core/services/notification.service";
-import { ConfirmDialogComponent } from "../../shared/confirm-dialog/confirm-dialog.component";
 import { Employee } from "../../shared/models/employee.model";
 
 @Component({
@@ -23,24 +13,12 @@ import { Employee } from "../../shared/models/employee.model";
   styleUrls: ["./employee-list.component.scss"]
 })
 export class EmployeeListComponent
-  implements OnInit, AfterViewInit, OnDestroy
+  implements OnInit, OnDestroy
 {
-  readonly displayedColumns = [
-    "name",
-    "email",
-    "department",
-    "title",
-    "status",
-    "joinedOn",
-    "actions"
-  ];
-
-  dataSource = new MatTableDataSource<Employee>([]);
+  employeesList: Employee[] = [];
+  filteredEmployees: Employee[] = [];
+  searchValue = "";
   loading = true;
-
-  // @ViewChild() is intentional — `apply-signal-queries-schematic`
-  // (Angular 18+) rewrites this to `viewChild(MatPaginator)`.
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
 
   private readonly destroyed$ = new Subject<void>();
 
@@ -48,7 +26,6 @@ export class EmployeeListComponent
   constructor(
     private readonly employees: EmployeeService,
     private readonly notify: NotificationService,
-    private readonly dialog: MatDialog,
     private readonly router: Router
   ) {}
 
@@ -57,13 +34,10 @@ export class EmployeeListComponent
       .list()
       .pipe(takeUntil(this.destroyed$))
       .subscribe((rows) => {
-        this.dataSource.data = rows;
+        this.employeesList = rows;
+        this.filterRows();
         this.loading = false;
       });
-  }
-
-  ngAfterViewInit(): void {
-    this.dataSource.paginator = this.paginator;
   }
 
   ngOnDestroy(): void {
@@ -72,11 +46,8 @@ export class EmployeeListComponent
   }
 
   applyFilter(event: Event): void {
-    const value = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = value.trim().toLowerCase();
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage();
-    }
+    this.searchValue = (event.target as HTMLInputElement).value;
+    this.filterRows();
   }
 
   goToCreate(): void {
@@ -94,24 +65,41 @@ export class EmployeeListComponent
 
   confirmDelete(employee: Employee, event: MouseEvent): void {
     event.stopPropagation();
-    const ref = this.dialog.open(ConfirmDialogComponent, {
-      data: {
-        title: "Remove employee",
-        message: `Are you sure you want to remove ${employee.firstName} ${employee.lastName}?`,
-        confirmLabel: "Remove",
-        cancelLabel: "Cancel"
-      }
-    });
+    const confirmed = globalThis.confirm(
+      `Are you sure you want to remove ${employee.firstName} ${employee.lastName}?`
+    );
+    if (!confirmed) {
+      return;
+    }
 
-    ref.afterClosed().subscribe((confirmed) => {
-      if (!confirmed) {
-        return;
-      }
-      this.employees.remove(employee.id).subscribe(() => {
-        this.notify.success(
-          `${employee.firstName} ${employee.lastName} removed`
-        );
-      });
+    this.employees.remove(employee.id).subscribe(() => {
+      this.notify.success(
+        `${employee.firstName} ${employee.lastName} removed`
+      );
+    });
+  }
+
+  private filterRows(): void {
+    const query = this.searchValue.trim().toLowerCase();
+    if (!query) {
+      this.filteredEmployees = [...this.employeesList];
+      return;
+    }
+
+    this.filteredEmployees = this.employeesList.filter((row) => {
+      const haystack = [
+        row.firstName,
+        row.lastName,
+        row.email,
+        row.department,
+        row.title,
+        row.status,
+        row.joinedOn
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      return haystack.includes(query);
     });
   }
 }

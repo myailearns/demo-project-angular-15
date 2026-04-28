@@ -1,8 +1,4 @@
-import { Component, Inject } from "@angular/core";
-import {
-  MatLegacyDialogRef as MatDialogRef,
-  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA
-} from "@angular/material/legacy-dialog";
+import { Component, EventEmitter, Input, Output } from "@angular/core";
 
 export interface ConfirmDialogData {
   title: string;
@@ -17,17 +13,18 @@ export interface ConfirmDialogData {
   styleUrls: ["./confirm-dialog.component.scss"]
 })
 export class ConfirmDialogComponent {
-  // Constructor DI on purpose — gets converted by `apply-inject-schematic`.
-  constructor(
-    private readonly dialogRef: MatDialogRef<ConfirmDialogComponent, boolean>,
-    @Inject(MAT_DIALOG_DATA) public readonly data: ConfirmDialogData
-  ) {}
+  @Input() data: ConfirmDialogData = {
+    title: "Confirm action",
+    message: "Are you sure?"
+  };
+
+  @Output() closed = new EventEmitter<boolean>();
 
   onCancel(): void {
-    this.dialogRef.close(false);
+    this.closed.emit(false);
   }
 
   onConfirm(): void {
-    this.dialogRef.close(true);
+    this.closed.emit(true);
   }
 }

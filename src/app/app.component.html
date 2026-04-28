@@ -1,16 +1,23 @@
-<mat-toolbar color="primary">
-  <mat-icon>groups</mat-icon>
-  <span class="brand">{{ title }}</span>
-  <span class="spacer"></span>
-  <a mat-button routerLink="/dashboard" routerLinkActive="active-link">
-    <mat-icon>dashboard</mat-icon>
-    Dashboard
-  </a>
-  <a mat-button routerLink="/employees" routerLinkActive="active-link">
-    <mat-icon>people</mat-icon>
-    Employees
-  </a>
-</mat-toolbar>
+<header class="topbar">
+  <div class="brand">{{ title }}</div>
+  <nav class="topnav" aria-label="Main navigation">
+    <a routerLink="/dashboard" routerLinkActive="active-link">Dashboard</a>
+    <a routerLink="/employees" routerLinkActive="active-link">Employees</a>
+  </nav>
+</header>
+
+<div
+  *ngIf="notification$ | async as notification"
+  class="notification"
+  [class.notification--success]="notification.level === 'success'"
+  [class.notification--error]="notification.level === 'error'"
+  [class.notification--info]="notification.level === 'info'"
+>
+  <span>{{ notification.text }}</span>
+  <button type="button" (click)="dismissNotification()" aria-label="Dismiss">
+    x
+  </button>
+</div>
 
 <main class="app-content">
   <router-outlet></router-outlet>

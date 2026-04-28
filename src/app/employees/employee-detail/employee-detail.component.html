@@ -1,12 +1,10 @@
 <div class="detail-header">
-  <button mat-icon-button (click)="back()" matTooltip="Back">
-    <mat-icon>arrow_back</mat-icon>
-  </button>
+  <button type="button" class="btn btn--ghost" (click)="back()">Back</button>
   <h2>Employee details</h2>
 </div>
 
 <ng-container *ngIf="employee$ | async as employee; else missing">
-  <mat-card class="detail-card">
+  <section class="detail-card">
     <div class="detail-row">
       <span class="detail-label">Name</span>
       <span class="detail-value">
@@ -41,16 +39,13 @@
     </div>
 
     <div class="detail-actions">
-      <button mat-raised-button color="primary" (click)="edit(employee.id)">
-        <mat-icon>edit</mat-icon>
-        Edit
-      </button>
+      <button type="button" class="btn btn--primary" (click)="edit(employee.id)">Edit</button>
     </div>
-  </mat-card>
+  </section>
 </ng-container>
 
 <ng-template #missing>
-  <mat-card>
+  <section class="detail-card">
     <div class="empty-state">Employee not found.</div>
-  </mat-card>
+  </section>
 </ng-template>

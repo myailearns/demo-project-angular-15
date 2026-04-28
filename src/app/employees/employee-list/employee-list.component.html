@@ -3,109 +3,63 @@
     <h2>Employees</h2>
     <p class="muted">Manage your organization's directory.</p>
   </div>
-  <button mat-raised-button color="primary" (click)="goToCreate()">
-    <mat-icon>person_add</mat-icon>
-    Add employee
-  </button>
+  <button type="button" class="btn btn--primary" (click)="goToCreate()">Add employee</button>
 </div>
 
-<mat-card class="list-card">
-  <mat-form-field appearance="outline" class="search-field">
-    <mat-label>Search</mat-label>
-    <input matInput (keyup)="applyFilter($event)" placeholder="Name, email, department..." />
-    <mat-icon matSuffix>search</mat-icon>
-  </mat-form-field>
+<section class="list-card">
+  <div class="search-field">
+    <label for="search">Search</label>
+    <input
+      id="search"
+      type="text"
+      (keyup)="applyFilter($event)"
+      placeholder="Name, email, department..."
+    />
+  </div>
 
   <div *ngIf="loading" class="loading">
-    <mat-spinner diameter="32"></mat-spinner>
+    <div class="spinner" aria-label="Loading"></div>
   </div>
 
   <div *ngIf="!loading">
-    <table
-      mat-table
-      [dataSource]="dataSource"
-      class="employee-table"
-      *ngIf="dataSource.data.length > 0; else emptyState"
-    >
-      <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef>Name</th>
-        <td mat-cell *matCellDef="let row">
-          {{ row.firstName }} {{ row.lastName }}
-        </td>
-      </ng-container>
-
-      <ng-container matColumnDef="email">
-        <th mat-header-cell *matHeaderCellDef>Email</th>
-        <td mat-cell *matCellDef="let row">{{ row.email }}</td>
-      </ng-container>
-
-      <ng-container matColumnDef="department">
-        <th mat-header-cell *matHeaderCellDef>Department</th>
-        <td mat-cell *matCellDef="let row">{{ row.department }}</td>
-      </ng-container>
-
-      <ng-container matColumnDef="title">
-        <th mat-header-cell *matHeaderCellDef>Title</th>
-        <td mat-cell *matCellDef="let row">{{ row.title }}</td>
-      </ng-container>
-
-      <ng-container matColumnDef="status">
-        <th mat-header-cell *matHeaderCellDef>Status</th>
-        <td mat-cell *matCellDef="let row">
-          <span [ngSwitch]="row.status" class="status-pill">
-            <span *ngSwitchCase="'active'" class="status-pill--active">Active</span>
-            <span *ngSwitchCase="'on-leave'" class="status-pill--leave">On leave</span>
-            <span *ngSwitchCase="'terminated'" class="status-pill--terminated">Terminated</span>
-          </span>
-        </td>
-      </ng-container>
-
-      <ng-container matColumnDef="joinedOn">
-        <th mat-header-cell *matHeaderCellDef>Joined</th>
-        <td mat-cell *matCellDef="let row">{{ row.joinedOn }}</td>
-      </ng-container>
-
-      <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef class="actions-col">Actions</th>
-        <td mat-cell *matCellDef="let row" class="actions-col">
-          <div class="row-actions">
-            <button
-              mat-icon-button
-              color="primary"
-              matTooltip="Edit"
-              (click)="goToEdit(row.id, $event)"
-            >
-              <mat-icon>edit</mat-icon>
-            </button>
-            <button
-              mat-icon-button
-              color="warn"
-              matTooltip="Remove"
-              (click)="confirmDelete(row, $event)"
-            >
-              <mat-icon>delete</mat-icon>
-            </button>
-          </div>
-        </td>
-      </ng-container>
-
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr
-        mat-row
-        *matRowDef="let row; columns: displayedColumns"
-        class="employee-row"
-        (click)="goToDetail(row.id)"
-      ></tr>
+    <table class="employee-table" *ngIf="filteredEmployees.length > 0; else emptyState">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Joined</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of filteredEmployees" class="employee-row" (click)="goToDetail(row.id)">
+          <td>{{ row.firstName }} {{ row.lastName }}</td>
+          <td>{{ row.email }}</td>
+          <td>{{ row.department }}</td>
+          <td>{{ row.title }}</td>
+          <td>
+            <span [ngSwitch]="row.status" class="status-pill">
+              <span *ngSwitchCase="'active'" class="status-pill--active">Active</span>
+              <span *ngSwitchCase="'on-leave'" class="status-pill--leave">On leave</span>
+              <span *ngSwitchCase="'terminated'" class="status-pill--terminated">Terminated</span>
+            </span>
+          </td>
+          <td>{{ row.joinedOn }}</td>
+          <td class="actions-col">
+            <div class="row-actions">
+              <button type="button" class="btn btn--ghost" (click)="goToEdit(row.id, $event)">Edit</button>
+              <button type="button" class="btn btn--danger" (click)="confirmDelete(row, $event)">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
     </table>
 
     <ng-template #emptyState>
       <div class="empty-state">No employees match your search.</div>
     </ng-template>
-
-    <mat-paginator
-      [pageSizeOptions]="[5, 10, 25]"
-      [pageSize]="5"
-      showFirstLastButtons
-    ></mat-paginator>
   </div>
-</mat-card>
+</section>
